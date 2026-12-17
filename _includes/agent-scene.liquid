@@ -1,0 +1,415 @@
+<svg class="model-art agent-scene" viewBox="0 0 256 144" aria-hidden="true">
+  <defs>
+    <linearGradient id="scene-sky" x2="0" y2="1">
+      <stop stop-color="#6ed6ff" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#92dffa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scene-shell" x2=".35" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#aad4ff"/>
+    </linearGradient>
+    <g id="level-tile">
+      <path d="M-18 0 0 7 18 0V13L0 21 -18 13Z" fill="#3765ce"/>
+      <path d="M0 7 18 0V13L0 21Z" fill="#214798"/>
+      <path d="M-18 0 0 7 18 0V5L0 12 -18 5Z" fill="#20adaf"/>
+      <path d="M-18 0 0 -7 18 0 0 7Z" fill="#69decb" stroke="#9ff6e1" stroke-width="1.2"/>
+    </g>
+    <g id="agent" stroke="#2657a1" stroke-width="2">
+      <path d="M29 51 25 40" fill="none"/>
+      <circle cx="24" cy="38" r="4.2" fill="#51d7df"/>
+      <rect x="15" y="78" width="37" height="36" rx="15" fill="url(#scene-shell)"/>
+      <rect x="2" y="58" width="13" height="19" rx="6" fill="#3984ec"/>
+      <rect x="8" y="48" width="50" height="37" rx="15" fill="url(#scene-shell)"/>
+      <rect x="17" y="55" width="38" height="23" rx="10" fill="#132f60"/>
+      <path d="M31 64V69M45 64V69" stroke="#6ff8fc" stroke-width="4"/>
+    </g>
+    <g id="controller" stroke="#2657a1" stroke-width="2">
+      <path d="M19 107 23 95Q25 89 32 90H51Q59 89 61 96L65 109C67 118 57 120 51 110H33C27 119 16 118 19 107Z" fill="#336bdd"/>
+      <path d="M28 100H37M32.5 95.5V104.5" stroke="#fff" stroke-width="3"/>
+      <circle cx="50" cy="102" r="2.5" fill="#5ff0d1" stroke="none"/>
+      <circle cx="55" cy="97" r="2.5" fill="#ffd672" stroke="none"/>
+      <path d="M21 94C12 90 9 102 15 106Q22 107 24 98Z" fill="#d9eeff"/>
+    </g>
+    <g id="player">
+      <path d="M-5 -6V0M5 -6V0" stroke="#193a7c" stroke-width="4.5"/>
+      <path d="M-10 -6V-12A10 10 0 0 1 10 -12V-6Q10 -3 6 -3H-6Q-10 -3 -10 -6Z" fill="#ffac3e" stroke="#cd6d20" stroke-width="1.4"/>
+      <path d="M1 -14V-11M6 -14V-11" stroke="#19386a" stroke-width="2.5"/>
+      <path d="M-7 -12Q-6 -18 -2 -18" stroke="#ffe6a3" stroke-width="2.5" fill="none"/>
+    </g>
+    <g id="pine">
+      <path d="M0 0V-14" stroke="#29487c" stroke-width="4"/>
+      <path d="M-12 -8 0 -33 12 -8Z" fill="#159da1"/>
+      <path d="M0 -33 12 -8H0Z" fill="#116d87"/>
+      <path d="M-9 -18 0 -40 9 -18Z" fill="#41c6b5"/>
+    </g>
+    <g id="tower">
+      <path d="M-15 -32H15V0H-15Z" fill="url(#scene-shell)" stroke="#4464a0" stroke-width="1.7"/>
+      <path d="M6 -32H15V0H6Z" fill="#7497dd"/>
+      <path d="M-20 -30 0 -56 20 -30Z" fill="#4161ce"/>
+      <path d="M0 -56 20 -30H5Z" fill="#1d408e"/>
+      <path d="M-7 0V-10A5 5 0 0 1 3 -10V0Z" fill="#234689"/>
+      <path d="M-9 -22H-6M2 -22H5" stroke="#234689" stroke-width="4"/>
+      <path d="M0 -55V-69" stroke="#234689" stroke-width="2"/>
+      <path d="M0 -70 16 -65 0 -60Z" fill="#fb8141"/>
+    </g>
+    <path id="editor-pointer" d="M0 0 22 10 13 13 9 23Z" fill="#193765" stroke="#fff" stroke-width="2"/>
+    <pattern id="editor-grid" width="36" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 0 36 18M0 18 36 0" stroke="#5090e6" opacity=".27" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="film-sky" x2="0" y2="1">
+      <stop stop-color="#2445a7"/><stop offset=".6" stop-color="#7199ee"/><stop offset="1" stop-color="#ffbf8b"/>
+    </linearGradient>
+    <g id="sunset-boat">
+      <path d="M0 -43V-3" stroke="#224889" stroke-width="1.8"/>
+      <path d="M0 -43 11 -39 0 -36Z" fill="#fe8955"/>
+      <path d="M-3 -37Q-18 -20 -18 -8H-3Z" fill="white"/>
+      <path d="M3 -33Q10 -18 19 -8H3Z" fill="#ff8a53"/>
+      <path d="M-20 -5H21L13 3H-14Z" fill="#13366d"/>
+      <path d="M-18 -4H18" stroke="white" stroke-width="1.6"/>
+    </g>
+  </defs>
+
+  <!-- The agent clears a platform level. -->
+  <g data-scene="play" class="is-active">
+    <path d="M16 120Q0 28 83 22C128-10 213 0 226 47Q264 60 241 120Z" fill="url(#scene-sky)"/>
+    <path d="M25 111 79 32 112 72 150 29 192 73 211 44 246 111Z" fill="#85bdfd" opacity=".28"/>
+    <path d="M27 117 94 69 132 96 161 65 203 105 235 87V117Z" fill="#539bf4" opacity=".22"/>
+    <path d="M41 32Q40 26 47 26C47 15 63 13 66 23Q76 21 76 32Z" fill="white"/>
+    <ellipse cx="120" cy="128" rx="112" ry="6" fill="#679af2" opacity=".16"/>
+    <use href="#level-tile" x="80" y="101"/>
+    <use href="#level-tile" x="124" y="88"/>
+    <use href="#level-tile" x="168" y="74"/>
+    <use href="#level-tile" x="212" y="60"/>
+    <path d="M224 59V17" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M225 17 249 25 225 32Z" fill="#ff7545"/>
+    {% for i in (0..2) %}
+      <g transform="translate({{ i | times: 44 | plus: 102 }} {{ i | times: -14 | plus: 56 }})">
+        <g class="gem">
+          <path d="M0 -9 7 0 0 9 -7 0Z" fill="#ffb232" stroke="#ef8c1e"/>
+          <path d="M0 -8 1 1 -6 0Z" fill="#fff3a6"/>
+        </g>
+      </g>
+    {% endfor %}
+    <g transform="translate(80 101)"><use class="runner" href="#player"/></g>
+    <g class="level-clear">
+      <circle cx="155" cy="34" r="19" fill="#069c93" stroke="white" stroke-width="3"/>
+      <path d="M146 34 153 41 165 27" stroke="white" stroke-width="4.5" fill="none"/>
+      <path d="M123 23 118 19M128 40 120 44M186 23 191 19M182 40 190 44" stroke="#ffac31" stroke-width="3.4"/>
+    </g>
+    <g transform="translate(2 10)">
+      <use href="#agent"/>
+      <use href="#controller" class="gamepad"/>
+    </g>
+  </g>
+
+  <!-- The same agent builds a level in an isometric editor. -->
+  <g data-scene="build">
+    <rect x="39" y="8" width="210" height="120" rx="8" fill="var(--paper)" stroke="#6196df" stroke-width="1.6"/>
+    <rect x="39" y="8" width="210" height="120" rx="8" fill="url(#editor-grid)"/>
+    <path d="M47 8H241Q249 8 249 16V25H39V16Q39 8 47 8Z" fill="#28579f"/>
+    <path d="M49 16H49.1M58 16H58.1M67 16H67.1" stroke="#a7dbff" stroke-width="4"/>
+    <path d="M219 12 227 16 219 21Z" fill="white"/>
+    <path d="M234 13H239V19H234Z" fill="#a7dbff"/>
+    <path d="M70 92 140 61 211 92 141 123Z" fill="#63d7bc" stroke="#16a9a3" stroke-width="1.6"/>
+    <path d="M70 92 141 123 211 92V102L141 134 70 102Z" fill="#2e6dce"/>
+    <path d="M141 123 211 92V102L141 134Z" fill="#214798"/>
+    <path d="M100 105 134 90 155 99 189 83" stroke="#fff2bc" stroke-width="7" fill="none"/>
+    <use href="#pine" x="100" y="91"/>
+    <path d="M116 82 139 72 162 82 139 93Z" stroke="#194c83" stroke-dasharray="3 3" fill="none"/>
+    <g transform="translate(139 85) scale(.8)"><use class="place-tower" href="#tower"/></g>
+    <g transform="translate(180 92)"><use class="place-tree" href="#pine"/></g>
+    <rect x="211" y="32" width="31" height="83" rx="4" fill="var(--paper)" stroke="#79a7e9"/>
+    <use href="#tower" transform="translate(226 57) scale(.33)"/>
+    <use href="#pine" transform="translate(226 83) scale(.54)"/>
+    <use href="#level-tile" transform="translate(226 98) scale(.61)"/>
+    <path d="M215 59H238M215 87H238" stroke="#79a7e9"/>
+    <use href="#editor-pointer" class="builder-cursor"/>
+    <use href="#agent" x="0" y="14"/>
+    <path d="M17 99H78L70 128H9Z" fill="#204794" stroke="#669ffc" stroke-width="2"/>
+    <path d="M7 129H75" stroke="#3585d5" stroke-width="4"/>
+    <path d="M37 108 30 114 37 119M50 108 57 114 50 119M46 106 41 121" fill="none" stroke="#c8f9ff" stroke-width="2.5"/>
+  </g>
+
+  <!-- Source bin and monitor share the two shots. Their colors match the timeline clips. -->
+  <g data-scene="film" data-duration="6400" data-still="0.28">
+    <defs>
+      <linearGradient id="coast-sky" x2="0" y2="1">
+        <stop stop-color="#69cffa"/><stop offset="1" stop-color="#e0fbff"/>
+      </linearGradient>
+      <g id="coast-shot">
+        <rect width="128" height="72" fill="url(#coast-sky)"/>
+        <circle cx="34" cy="25" r="11" fill="#fff6c5"/>
+        <path d="M0 44 17 35 31 43 49 31 69 43 88 29 112 37 128 26V53H0Z" fill="#78b0d4"/>
+        <path d="M0 45H128V72H0Z" fill="#269ebf"/>
+        <path d="M0 59 28 54 59 63 97 55 128 63V72H0Z" fill="#397cca"/>
+        <path d="M13 49H33M29 53H45M7 62H20M45 66H66" stroke="#b5fbff" stroke-width="2"/>
+        <path d="M55 59 79 43 106 44 128 34V72H105L98 63Z" fill="#235287"/>
+        <path d="M55 59 79 43 106 44 128 34V42L106 52 80 49Z" fill="#63cdac"/>
+        <path d="M85 46 89 19H99L103 46Z" fill="white"/>
+        <path d="M88 26H100L101 34H87Z" fill="#f76c4e"/>
+        <path d="M90 20V14H98V20M86 20H102" stroke="#25457c" stroke-width="2.5" fill="#fff0ab"/>
+        <path d="M86 14 94 8 102 14Z" fill="#ef6547"/>
+      </g>
+      <g id="sunset-shot">
+        <rect width="128" height="48" fill="url(#film-sky)"/>
+        <circle cx="82" cy="31" r="14" fill="#ffe5a5"/>
+        <path d="M0 43 18 19 36 35 53 26 73 45 111 31 128 20V48H0Z" fill="#44579f"/>
+        <path d="M0 33 36 42 57 38 82 48 113 37 128 27V51H0Z" fill="#253a77"/>
+        <rect y="47" width="128" height="25" fill="#2c72b1"/>
+        <path d="M72 51H96M77 55H90M68 60H95M83 65H90" stroke="#ffbf8b" stroke-width="2.3"/>
+        <path d="M11 55H24M23 65H52M102 60H119" stroke="#66bded" stroke-width="1.8"/>
+        <use href="#sunset-boat" transform="translate(40 57) scale(.92)"/>
+      </g>
+      <path id="cut-blade" d="M0 0V14Q3 14 3 5V-3L1-6" fill="#f9fcff" stroke="#285197" stroke-width="1.6"/>
+    </defs>
+    <rect x="40" y="6" width="210" height="132" rx="8" fill="#deeeff" stroke="#6597df" stroke-width="1.8"/>
+    <rect x="46" y="12" width="61" height="74" rx="4" fill="#2a5188"/>
+    <use href="#coast-shot" transform="translate(50 16) scale(.414)"/>
+    <use href="#sunset-shot" transform="translate(50 52) scale(.414)"/>
+    <g fill="#1c4384">
+      <rect x="48" y="14" width="23" height="18" rx="3"/>
+      <rect x="48" y="50" width="23" height="18" rx="3"/>
+    </g>
+    <path d="M52 20H55L57 17H62L64 20H67V29H52Z" fill="white"/>
+    <circle cx="59.5" cy="24" r="3.2" fill="#285196"/>
+    <path d="M58 52Q59 58 65 59Q59 60 58 66Q57 60 51 59Q57 58 58 52ZM65 52V56M63 54H67" fill="#fff2af" stroke="#fff2af" stroke-width="1.6"/>
+    <rect x="112" y="12" width="132" height="76" rx="3" fill="#183966"/>
+    <g transform="translate(114 14)">
+      <use href="#coast-shot"/>
+      <use class="monitor-cut" href="#sunset-shot"/>
+    </g>
+
+    <path d="M69 95H242" stroke="#6d95c4" stroke-width="2" stroke-dasharray="1 6"/>
+    <rect x="69" y="100" width="173" height="17" rx="2" fill="#9ebfe6"/>
+    <rect x="69" y="100" width="79" height="17" rx="2" fill="#348bde"/>
+    <path d="M75 104V113M142 104V113" stroke="#c7efff" stroke-width="2"/>
+    <rect class="trim-end" x="148" y="100" width="31" height="17" fill="#78bdf3"/>
+    <g class="insert-clip">
+      <rect x="150" y="100" width="61" height="17" rx="2" fill="#7661c9"/>
+      <path d="M156 104V113M205 104V113" stroke="#ece2ff" stroke-width="2"/>
+    </g>
+    <rect x="69" y="119" width="173" height="13" rx="2" fill="#148681"/>
+    <path d="M74 126H81L85 123 89 129 93 124 98 127 102 122 107 128 112 125 118 126H128L133 122 139 129 144 123 151 126H161L167 123 172 127 179 122 184 129 189 125 193 126H203L209 124 214 128 219 122 225 126H237" stroke="#98f3df" stroke-width="1.6" fill="none"/>
+    <path class="playhead" d="M-5 90H5V94L0 99 -5 94ZM0 99V133" stroke="#c23f24" stroke-width="2" fill="#ff7545"/>
+    <g class="scissors">
+      {% for side in (1..2) %}
+        <g {% if side == 2 %}transform="scale(-1 1)"{% endif %}>
+          <g class="blade">
+            <use href="#cut-blade"/>
+            <circle cy="-10" r="5.3" fill="#eaf3ff" stroke="#27437a" stroke-width="5.8"/>
+            <circle cy="-10" r="5.3" fill="none" stroke="#ffa13c" stroke-width="3.3"/>
+          </g>
+        </g>
+      {% endfor %}
+      <circle r="2.8" fill="#1b4183"/>
+    </g>
+    <use href="#agent" transform="translate(0 34) scale(.83)"/>
+    <path d="M17 104H66L59 130H10Z" fill="#24529c" stroke="#80b4ff" stroke-width="2"/>
+    <path d="M6 131H65" stroke="#3264ae" stroke-width="4"/>
+    <path d="M34 110 45 117 34 123Z" fill="#e0f4ff"/>
+  </g>
+
+  <!-- The fireworks and the two peaks on the audio track share cue points. -->
+  <g data-scene="sound" data-duration="5500">
+    <defs>
+      <linearGradient id="sound-dusk" x2="0" y2="1">
+        <stop stop-color="#203477"/>
+        <stop offset="1" stop-color="#588ad7"/>
+      </linearGradient>
+      <g id="sound-burst" fill="none" stroke="currentColor" stroke-width="2.8">
+        <path d="M0 -8V-21M0 8V21M-8 0H-21M8 0H21M-6 -6 -15 -15M6 6 15 15M6 -6 15 -15M-6 6 -15 15"/>
+        <path d="M-10 -23H-9.9M10 -23H10.1M-10 23H-9.9M10 23H10.1M23 10H23.1M23 -10H23.1M-23 10H-22.9M-23 -10H-22.9"/>
+        <circle r="2.5" fill="white" stroke="none"/>
+      </g>
+      <path id="sound-wave" d="M-20 -2V2M-15 -4V4M-10 -3V3M-5 -8V8M0 -13V13M5 -6V6M10 -9V9M15 -5V5M20 -3V3M25 -1V1"/>
+    </defs>
+
+    <rect x="46" y="6" width="206" height="131" rx="8" fill="#172e57"/>
+    <rect x="52" y="12" width="194" height="80" rx="4" fill="url(#sound-dusk)"/>
+    <path d="M68 23A10 10 0 1 0 83 35A15 15 0 0 1 68 23" fill="#ffecc0"/>
+    <path d="M99 37H99.1M159 23H159.1M225 26H225.1M168 58H168.1M231 49H231.1" stroke="#c7e8ff" stroke-width="2.6"/>
+    <path d="M52 90V75H76V66H86V55H91V66H97V77H114V71H126V83H145V76H156V67H165V78H178V73H193V80H210V62H216V56H222V71H238V79H246V92H52Z" fill="#193972"/>
+    <path d="M84 71H89M118 77H121M159 73H162M214 68H218M214 76H218M228 78H232" stroke="#ffd994" stroke-width="2.7"/>
+    <g transform="translate(136 49)">
+      <use href="#sound-burst" class="sound-burst" color="#ffc170"/>
+    </g>
+    <g transform="translate(192 41)">
+      <use href="#sound-burst" class="sound-burst" color="#71f1e8"/>
+    </g>
+
+    <path d="M76 110H82L90 103V125L82 118H76Z" fill="#e6f3ff"/>
+    <path d="M95 109Q100 114 95 119M100 105Q109 114 100 123" fill="none" stroke="#92ccff" stroke-width="2.4"/>
+    <path d="M109 114H240" stroke="#4176b5" stroke-width="2"/>
+    <g fill="none" stroke-width="3.5">
+      <use href="#sound-wave" x="136" y="114" class="sound-peak" stroke="#ffc170"/>
+      <use href="#sound-wave" x="192" y="114" class="sound-peak" stroke="#71f1e8"/>
+    </g>
+    <path class="sound-head" d="M105 97H115L110 102ZM110 102V130" stroke="white" fill="white" stroke-width="1.5"/>
+
+    <g transform="translate(6 10)">
+      <use href="#agent"/>
+      <path d="M5 66C5 29 60 29 60 66" fill="none" stroke="#245290" stroke-width="7"/>
+      <path d="M5 66C5 29 60 29 60 66" fill="none" stroke="#7dbdff" stroke-width="3"/>
+      <g stroke="#234a85" stroke-width="2" fill="#ffc16d">
+        <rect x="-3" y="56" width="16" height="25" rx="7"/>
+        <rect x="54" y="56" width="12" height="25" rx="6"/>
+      </g>
+    </g>
+    <path d="M15 108H74L65 136H6Z" fill="#295395" stroke="#85baff" stroke-width="1.8"/>
+    <path d="M27 114 22 130M44 114 39 130M61 114 56 130" stroke="#a7caff" stroke-width="2.3"/>
+    <path d="M21 118H31M35 126H45M54 121H64" stroke="#72efe4" stroke-width="4.4"/>
+  </g>
+
+  <!-- A single bar in common time. The waveform peaks line up with the six noteheads. -->
+  <g data-scene="transcribe" data-duration="5700" data-still="0.83">
+    <defs>
+      <path id="score-wave" d="M57 26V30M61 25V31M65 22V34M69 20V36M73 14V42M77 19V37M81 23V33M85 26V30M89 23V33M93 18V38M97 21V35M101 25V31M105 26V30M109 20V36M113 12V44M117 17V39M121 19V37M125 16V40M129 22V34M133 20V36M137 24V32M141 25V31M145 26V30M149 22V34M153 15V41M157 18V38M161 23V33M165 25V31M169 23V33M173 18V38M177 20V36M181 24V32M185 26V30M189 21V35M193 13V43M197 16V40M201 19V37M205 17V39M209 21V35M213 23V33M217 21V35M221 23V33M225 24V32M229 26V30M233 26V30M237 27V29"/>
+      <clipPath id="score-played"><rect class="score-mask" x="-185" y="6" width="240" height="44"/></clipPath>
+      <ellipse id="score-head" rx="7" ry="4.8" transform="rotate(-23)"/>
+    </defs>
+    <rect x="5" y="5" width="246" height="46" rx="9" fill="var(--tint)"/>
+    <g fill="none" stroke="currentColor" stroke-width="3.2">
+      <path d="M15 34V26A14 14 0 0 1 43 26V34"/>
+      <rect x="14" y="27" width="7" height="12" rx="3" fill="#7cc8ef"/>
+      <rect x="37" y="27" width="7" height="12" rx="3" fill="#7cc8ef"/>
+    </g>
+    <g stroke-width="2.7">
+      <use href="#score-wave" stroke="#88a8d4" opacity=".65"/>
+      <use href="#score-wave" stroke="currentColor" clip-path="url(#score-played)"/>
+    </g>
+    <path class="score-playhead" d="M51 7H59L55 12ZM55 12V49" fill="#12aaa8" stroke="#12aaa8" stroke-width="2"/>
+
+    <!-- Five staff lines and a treble clef centred on G4, the second line from the bottom. -->
+    <path d="M6 76H249M6 87H249M6 98H249M6 109H249M6 120H249" stroke="var(--quiet)" stroke-width="1.3" opacity=".65"/>
+    <path d="M6 76V120M241 76V120" stroke="var(--ink)" stroke-width="1.6"/>
+    <path d="M247 77V119" stroke="var(--ink)" stroke-width="4"/>
+    <g fill="var(--ink)">
+      <path d="M25 115C12 108 22 94 34 99C48 105 40 124 26 122C12 121 6 106 15 94C20 87 34 79 33 68C33 65 32 62 31 62C26 66 24 74 26 84L34 126C36 137 22 140 19 132L21 130C22 136 34 135 32 126L24 84C21 73 24 61 31 57C41 69 33 83 22 94C8 108 17 120 27 120C39 121 42 105 32 103C25 101 20 110 25 115Z" fill-rule="evenodd"/>
+      <circle cx="22" cy="130" r="4"/>
+      <path d="M59 95C59 85 45 85 45 98S59 111 60 102C56 110 49 108 49 98S56 86 57 92A2 2 0 1 0 59 95Z"/>
+    </g>
+    <g fill="currentColor" stroke="currentColor" stroke-width="1.9">
+      <g class="score-note" data-x="73">
+        <use href="#score-head" x="73" y="109" stroke="none"/>
+        <path d="M79 108V76"/>
+      </g>
+      <g class="score-note" data-x="93">
+        <use href="#score-head" x="93" y="103.5" stroke="none"/>
+        <path d="M99 102V72"/>
+        <path d="M78 75 100 71V76L78 80Z" stroke="none"/>
+      </g>
+      <g class="score-note" data-x="113">
+        <use href="#score-head" x="113" y="87" stroke="none"/>
+        <path d="M107 88V122"/>
+      </g>
+      <g class="score-note" data-x="153">
+        <use href="#score-head" x="153" y="92.5" stroke="none"/>
+        <path d="M147 94V126"/>
+      </g>
+      <g class="score-note" data-x="173">
+        <use href="#score-head" x="173" y="98" stroke="none"/>
+        <path d="M167 99V130"/>
+        <path d="M146 122 168 126V131L146 127Z" stroke="none"/>
+      </g>
+      <g class="score-note" data-x="193">
+        <use href="#score-head" x="193" y="109" stroke="none"/>
+        <path d="M199 108V74"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- An agent issues commands to a separate arm and sees its wrist camera feed. -->
+  <g data-scene="robot-use" data-duration="7900" data-still=".21">
+    <defs>
+      <clipPath id="wrist-frame"><rect x="6" y="78" width="90" height="51" rx="5"/></clipPath>
+      <g id="arm-joint" stroke="#295698" stroke-width="2">
+        <circle r="10" fill="url(#scene-shell)"/>
+        <circle r="5.5" fill="#3876cc"/>
+        <circle r="2" fill="#acf3ff" stroke="none"/>
+      </g>
+    </defs>
+    <g fill="none" stroke-width="2.5">
+      <path d="M105 53H134M128 47L134 53 128 59" stroke="currentColor"/>
+      <path d="M131 91H105M111 85L105 91 111 97" stroke="#159c96"/>
+    </g>
+    <circle class="command-pulse" opacity="0" r="4.2" cx="105" cy="53" fill="#4587ff"/>
+    <circle class="feedback-pulse" opacity="0" r="4.2" cx="131" cy="91" fill="#37c9b1"/>
+
+    <!-- The software agent's terminal and live, downward-looking camera view. -->
+    <rect x="2" y="11" width="98" height="122" rx="9" fill="#e9f3ff" stroke="#7c9fce" stroke-width="1.8"/>
+    <g stroke="#4076c6" stroke-width="1.4">
+      <rect x="16" y="18" width="19" height="12" rx="3" fill="#689ee7"/>
+      <rect x="13" y="21" width="19" height="12" rx="3" fill="#abd4ff"/>
+      <rect x="10" y="24" width="19" height="12" rx="3" fill="white"/>
+    </g>
+    <path d="M14 30H24" stroke="#4076c6" stroke-width="3" stroke-dasharray="1 3.5"/>
+    <text x="42" y="33" font-size="16" font-weight="600" fill="#193b73">Agent</text>
+    <rect x="6" y="42" width="90" height="32" rx="5" fill="#183962"/>
+    <path d="M12 53 17 58 12 63" fill="none" stroke="#70ebcf" stroke-width="2.4"/>
+    <g fill="#fff" font-family="Menlo, Consolas, monospace" font-size="13">
+      <text class="arm-call" x="21" y="63" data-start="0">camera()</text>
+      <text class="arm-call" x="21" y="63" data-start=".16">move(+24)</text>
+      <text class="arm-call" x="21" y="63" data-start=".37">grip()</text>
+      <text class="arm-call" x="21" y="63" data-start=".60">put(pad)</text>
+      <text class="arm-call" x="21" y="63" data-start=".83">camera()</text>
+    </g>
+    <g clip-path="url(#wrist-frame)">
+      <rect x="6" y="78" width="90" height="51" fill="#bcd7f5"/>
+      <g transform="translate(51 104)">
+        <circle class="pad-view" r="18" fill="#87e1d1" stroke="#099382" stroke-width="2"/>
+        <g class="cup-view">
+          <circle r="10.5" fill="#ff952f" stroke="#c66c24" stroke-width="1.5"/>
+          <circle r="7.8" fill="#bf6230" stroke="#ffcf7c" stroke-width="2.2"/>
+        </g>
+        <path d="M-14 -7V-14H-7M7 -14H14V-7M14 7V14H7M-7 14H-14V7" fill="none" stroke="#235aaa" stroke-width="2"/>
+        <path d="M-4 0H4M0 -4V4" stroke="white" stroke-width="2"/>
+      </g>
+      <path d="M12 86H21V94H12ZM21 89 26 86V94L21 91Z" fill="#224d84"/>
+      <g class="placement-ok">
+        <circle cx="82" cy="104" r="10" fill="#079780"/>
+        <path d="M77 104 81 108 87 100" stroke="white" stroke-width="2.7" fill="none"/>
+      </g>
+    </g>
+
+    <!-- The same cup, pad and wrist are used to derive the camera image at left. -->
+    <path d="M127 104H247L254 128H117Z" stroke="#94bceb" stroke-width="1.5" fill="#dfedff"/>
+    <path d="M117 128H254V134H117Z" fill="#84afe2"/>
+    <ellipse cx="146" cy="118" rx="21" ry="7.5" fill="#42b6a9"/>
+    <ellipse cx="146" cy="115" rx="21" ry="7.5" fill="#96efdb" stroke="#219b95" stroke-width="1.7"/>
+    <path d="M214 121V115L222 108H243L252 115V121Z" fill="#346ac9" stroke="#204983" stroke-width="2"/>
+    <path d="M220 115H246" stroke="#b7dfff" stroke-width="3"/>
+    <g transform="translate(233 103) scale(-1 1)">
+      <g class="robot-shoulder">
+        <rect width="67" height="17" y="-8.5" rx="7" fill="url(#scene-shell)" stroke="#26569a" stroke-width="2"/>
+        <path d="M24 -7V7M30 -7V7" stroke="#4b84db" stroke-width="2.8"/>
+        <g transform="translate(67 0)">
+          <g class="robot-elbow">
+            <path d="M0 -9H20L53 -6V6L20 9H0Z" fill="url(#scene-shell)" stroke="#26569a" stroke-width="2"/>
+          </g>
+          <use href="#arm-joint"/>
+        </g>
+      </g>
+      <use href="#arm-joint" transform="scale(1.15)"/>
+    </g>
+
+    <g class="wrist-view">
+      <path d="M0 0 -36 69H36Z" fill="#53d8cd" opacity=".20"/>
+      <path d="M0 0V68" fill="none" stroke="#14acaa" stroke-width="1.7" stroke-dasharray="3 5"/>
+    </g>
+    <g class="grasp-target">
+      <path d="M-12 -25H12L10 0Q0 5 -10 0Z" fill="#ff963a" stroke="#cf6826" stroke-width="1.3"/>
+      <path d="M-7 -20 -6 -5" stroke="#ffdb91" stroke-width="3.2"/>
+      <ellipse rx="12" ry="4" cy="-25" fill="#ac592a" stroke="#ffb854" stroke-width="2.8"/>
+    </g>
+    <g class="gripper">
+      <g stroke="#204780" stroke-width="4.3" fill="none">
+        <path class="finger-left" d="M-8 -33 -15 -28V-12L-13 -10"/>
+        <path class="finger-right" d="M8 -33 15 -28V-12L13 -10"/>
+      </g>
+      <rect x="-14" y="-44" width="28" height="11" rx="4" stroke="#24549a" stroke-width="2" fill="#6298db"/>
+      <rect x="-12" y="-52" width="24" height="16" rx="6" fill="#163b72" stroke="#4888da" stroke-width="1.6"/>
+      <circle cy="-44" r="5.5" fill="#2374bf" stroke="#87eff3" stroke-width="1.6"/>
+      <circle cx="-1.3" cy="-45.5" r="1.7" fill="white"/>
+    </g>
+  </g>
+</svg>

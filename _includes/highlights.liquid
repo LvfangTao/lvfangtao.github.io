@@ -1,0 +1,34 @@
+{% assign news = site.news | sort: 'date' | reverse %}
+<ol class="timeline">
+  {% for item in news limit: page.announcements.limit %}
+    <li>
+      <time datetime="{{ item.date | date: '%Y-%m-%d' }}">
+        <span lang="en">{{ item.date | date: '%b %Y' }}</span>
+        <span lang="zh-Hans">{{ item.date | date: '%Y 年 %-m 月' }}</span>
+      </time>
+      <div class="update">
+        {% if item.venue -%}
+          <span class="venue">{{ item.venue }}</span>
+        {%- endif %}
+        {% if item.highlight %}
+          <span lang="en">{{ item.highlight | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+          <span lang="zh-Hans">{{ item.highlight_zh | default: item.highlight | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+        {% elsif item.inline %}
+          {{ item.content | emojify }}
+        {% else %}
+          <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        {% endif %}
+        {% for paper in item.papers %}
+          <p class="paper">
+            <a href="{{ paper.url }}" title="{{ paper.title | escape }}">{{ paper.name }}</a>
+            <span lang="en">{{ paper.summary }}</span>
+            <span lang="zh-Hans">{{ paper.summary_zh }}</span>
+            {% if paper.project %}
+              <a href="{{ paper.project }}"><span lang="en">Project page</span><span lang="zh-Hans">项目主页</span></a>
+            {% endif %}
+          </p>
+        {% endfor %}
+      </div>
+    </li>
+  {% endfor %}
+</ol>

@@ -82,7 +82,7 @@ ninja.data = [
     {%- if collection.label != 'posts' -%}
       {%- for item in collection.docs -%}
         {
-          {%- if item.inline -%}
+          {%- if item.inline and item.papers == blank -%}
             {%- assign title = item.content | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
           {%- else -%}
             {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
@@ -91,7 +91,7 @@ ninja.data = [
           title: '{{ title | escape | emojify | truncatewords: 13 }}',
           description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
           section: "{{ collection.label | capitalize }}",
-          {%- unless item.inline -%}
+          {%- unless item.inline and collection.label != 'news' -%}
             handler: () => {
               window.location.href = "{{ item.url | relative_url }}";
             },

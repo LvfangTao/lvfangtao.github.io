@@ -1,0 +1,198 @@
+<figure id="research" class="research-map" aria-labelledby="research-description">
+  <figcaption id="research-description" class="sr-only">
+    <span lang="en"
+      >Rollout scores guide policy updates. Reinforcement learning trains the agent and generative models together. The agent takes text, images and
+      audio as input. A robot sits at a desk beside a completed checklist. The generative model turns Gaussian noise into images and 3D objects. The
+      carousel illustrates how multimodal AGI could play and build games, edit generated or live footage, add sound effects, and transcribe music by
+      ear. In the Robot-Use Agent example, the agent reads a wrist camera image, corrects the gripper's alignment, commands the arm to put a cup on a
+      coaster, and checks the result through the camera.</span
+    >
+    <span lang="zh-Hans"
+      >根据同一策略采样的多条轨迹的得分更新策略，通过强化学习同时训练 Agent 模型和生成模型。Agent
+      模型接收文字、图像与音频，机器人坐在办公桌前，旁边是一张已完成的任务单。生成模型从高斯噪声生成图像和三维物体。轮播展示多模态 AGI
+      的潜在应用，包括游戏通关与关卡搭建、剪辑生成或实拍的视频素材、为画面配音效、听音乐扒谱，以及用机器人完成任务。在 Robot-Use Agent 示例中，Agent
+      通过腕部相机发现夹爪偏离杯子，发出指令让机械臂移正、抓取并把杯子放上杯垫，再查看相机画面确认结果。</span
+    >
+  </figcaption>
+
+  <div class="research-node">
+    <svg class="model-art" viewBox="0 0 188 112" aria-hidden="true">
+      <defs>
+        <linearGradient id="model-blue" x2=".9" y2=".85">
+          <stop stop-color="#3936ba"/>
+          <stop offset=".52" stop-color="#3379ef"/>
+          <stop offset="1" stop-color="#26b9cf"/>
+        </linearGradient>
+        <linearGradient id="model-ice" x2="0" y2="1">
+          <stop stop-color="#69cafa" stop-opacity=".52"/>
+          <stop offset="1" stop-color="#4388eb" stop-opacity=".05"/>
+        </linearGradient>
+      </defs>
+      <!-- Several rollouts share a policy. All scores inform one update. -->
+      <g fill="none" stroke-width="1.9">
+        <path d="M31 42C48 42 48 12 67 12H132" stroke="#098e98"/>
+        <path d="M31 42H132" stroke="#4783f0"/>
+        <path d="M31 42C48 42 48 72 67 72H132" stroke="#8c9dbb"/>
+      </g>
+      <circle cx="19" cy="42" r="17" fill="url(#model-blue)"/>
+      <text x="19" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-style="italic" fill="white">π</text>
+      {% assign rewards = '0.9,0.5,0.2' | split: ',' %}
+      {% assign inks = '#098e98,#3977df,#7889a6' | split: ',' %}
+      {% for reward in rewards %}
+        <g transform="translate(0 {{ forloop.index0 | times: 30 | plus: 12 }})" color="{{ inks[forloop.index0] }}">
+          <g fill="currentColor" stroke="var(--paper)" stroke-width="1.4">
+            <circle cx="66" r="5.1"/><circle cx="86" r="5.1"/><circle cx="106" r="5.1"/>
+          </g>
+          <path d="M125 -4 131 0 125 4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="137" y="-11" width="36" height="22" rx="5" fill="currentColor" fill-opacity=".11"/>
+          <text x="155" y="5.5" font-size="16" font-weight="600" text-anchor="middle" fill="currentColor">{{ reward }}</text>
+        </g>
+      {% endfor %}
+      <g fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M176 12H181Q185 12 185 16V72M176 42H185M176 72H185" opacity=".54"/>
+        <path d="M185 72V78Q185 98 165 98H115M77 98H39Q19 98 19 78V66M13 73 19 65 25 73"/>
+      </g>
+      <text x="96" y="104" text-anchor="middle" fill="currentColor" font-size="18" font-family="Georgia, serif" font-style="italic">∇J</text>
+    </svg>
+    <span lang="en">Reinforcement learning</span>
+    <span lang="zh-Hans">强化学习</span>
+  </div>
+
+  <div class="branches fork" aria-hidden="true">
+    <svg viewBox="0 0 180 100" preserveAspectRatio="none">
+      <path d="M0 50C83 50 97 0 180 0M0 50C83 50 97 100 180 100"/>
+    </svg>
+  </div>
+
+  <div class="research-pair">
+    <div class="research-node">
+      <!-- Multimodal inputs, stacked Transformer blocks, and task execution. -->
+      <svg class="model-art agent-model" viewBox="0 0 276 86" aria-hidden="true">
+        <defs>
+          <g id="image-tile">
+            <rect width="44" height="44" rx="4" fill="#ceeaff"/>
+            <circle cx="12" cy="12" r="5" fill="#fff"/>
+            <path d="M0 30 13 19 39 44H3Q0 44 0 41Z" fill="#31b8ce"/>
+            <path d="M4 44 29 13 44 31V41Q44 44 41 44Z" fill="url(#model-blue)"/>
+            <path d="M22 22 29 13 36 21 29 19 26 23Z" fill="#effaff"/>
+          </g>
+          <rect id="transformer-block" width="90" height="44" rx="7"/>
+        </defs>
+        <!-- Three observations feed the same model. -->
+        <path d="M7 3H31Q35 3 35 7V17Q35 21 31 21H16L9 26V21H7Q3 21 3 17V7Q3 3 7 3Z" fill="var(--tint)" stroke="#77a5df" stroke-width="1.5"/>
+        <path d="M10 9H28M10 15H23" stroke="currentColor" stroke-width="2"/>
+        <use href="#image-tile" transform="translate(4 31) scale(.68 .58)"/>
+        <path d="M4 70V74M9 67V77M14 62V82M19 66V78M24 64V80M29 68V76M34 70V74" stroke="#18a6b8" stroke-width="3.2"/>
+        <path d="M41 13C55 13 46 43 58 43M41 43H64M41 72C55 72 46 43 58 43M59 38 64 43 59 48M176 43H188M183 38 188 43 183 48" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <g stroke="#5995df" stroke-width="1.3">
+          <use href="#transformer-block" x="82" y="15" fill="#88c3fa"/>
+          <use href="#transformer-block" x="76" y="21" fill="#c5e8ff"/>
+          <use href="#transformer-block" x="70" y="27" fill="var(--paper)"/>
+          <use href="#transformer-block" x="70" y="27" fill="url(#model-ice)" fill-opacity=".47"/>
+        </g>
+        <text x="115" y="46" text-anchor="middle" font-size="12.6" font-weight="600" fill="var(--ink)">Transformer</text>
+        <g fill="#548cec">
+          {% for i in (0..5) %}
+            <rect x="{{ i | times: 11 | plus: 83 }}" y="54" width="8.5" height="7.5" rx="2" {% if i > 2 %}fill="#3dbbd3"{% endif %}/>
+          {% endfor %}
+        </g>
+        <!-- A desk and a completed checklist represent the agent’s work. -->
+        <g transform="translate(190 0)">
+          <path d="M10 70V77M73 70V77" stroke="#3268ad" stroke-width="5"/>
+          <rect x="1" y="66" width="82" height="6" rx="2" fill="#558ad5"/>
+          <path d="M4 67H80" stroke="#8bbafb" stroke-width="1.7"/>
+          <use href="#agent" transform="translate(2 -18) scale(.74)"/>
+          <path d="M13 53Q13 47 19 46L26 52 33 46Q39 47 40 53L42 65H11Z" fill="#315596" stroke="#2657a1" stroke-width="1.8"/>
+          <path d="M18 46 26 49 34 46 30 55 26 51 22 55Z" fill="#fff"/>
+          <path d="M23 50H29L27 54 30 62 26 65 22 62 25 54Z" fill="#ffac44"/>
+          <path d="M4 56Q-3 56 0 61L6 62" stroke="#5198bd" stroke-width="2.5" fill="none"/>
+          <path d="M3 54H16V63Q16 66 13 66H6Q3 66 3 63Z" fill="#36bbbe"/>
+          <path d="M4 54H15" stroke="#bbf4ff" stroke-width="2"/>
+          <rect x="50" y="23" width="30" height="40" rx="3.5" fill="white" stroke="#5086c5" stroke-width="1.8"/>
+          <rect x="58" y="20" width="14" height="6" rx="2" fill="#649be0"/>
+          <path d="M66 35H75M66 48H75" stroke="#6894ca" stroke-width="3"/>
+          <path d="M54 35 57 38 62 31M54 48 57 51 62 44" fill="none" stroke="#009483" stroke-width="3"/>
+          <path d="M47 58H58L61 61H69L72 58H83L81 66H49Z" fill="#2f68b8"/>
+        </g>
+      </svg>
+      <span lang="en">Agent model</span><span lang="zh-Hans">Agent 模型</span>
+    </div>
+
+    <svg class="interaction" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M8 22V2M4 6 8 2 12 6M16 2V22M12 18 16 22 20 18"/>
+    </svg>
+
+    <div class="research-node">
+      <!-- The 6 × 6 tile maps independent standard normal samples to a pale blue color scale. -->
+      <svg class="model-art" viewBox="0 0 190 76" aria-hidden="true">
+        <defs>
+          <clipPath id="noise-bounds"><rect x="6" y="9" width="58" height="58" rx="4"/></clipPath>
+        </defs>
+        <image x="6" y="9" width="58" height="58" href="{{ '/assets/img/gaussian-noise.png' | relative_url | bust_file_cache }}" clip-path="url(#noise-bounds)"/>
+        <rect x="6" y="9" width="58" height="58" rx="4" fill="none" stroke="#91bde6" stroke-opacity=".75"/>
+        <path d="M74 38H99M91 31 99 38 91 45" fill="none" stroke="currentColor" stroke-width="2.1"/>
+        <g transform="translate(110 6) scale(1.2)">
+          <use href="#image-tile"/>
+          <rect width="44" height="44" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55"/>
+        </g>
+        <g transform="translate(130 30) scale(.58)">
+          <path d="M1 46 25 37 49 1 73 37 97 46 49 73Z" stroke="var(--paper)" stroke-width="9" fill="var(--paper)"/>
+          <g fill="url(#model-ice)" stroke="currentColor" stroke-width="2.4">
+            <path d="M1 46 25 37 49 1 73 37 97 46 49 73Z"/>
+            <path d="M1 46 32 47 49 1 66 47 97 46M19 57 39 57 49 1 59 57 79 57M49 1V73" fill="none"/>
+            <path d="M25 37 49 50 73 37M12 42 49 62 86 42M33 25 49 33 65 25M40 14 49 18 58 14" fill="none"/>
+          </g>
+        </g>
+      </svg>
+      <span lang="en">Generative model</span><span lang="zh-Hans">生成模型</span>
+    </div>
+  </div>
+
+  <div class="branches" aria-hidden="true">
+    <svg viewBox="0 0 180 100" preserveAspectRatio="none">
+      <path d="M0 0C83 0 97 50 180 50M0 100C83 100 97 50 180 50"/>
+    </svg>
+  </div>
+  <div class="research-node demonstration" role="group" aria-labelledby="application-label">
+    {% include agent-scene.liquid %}
+    <div class="scene-caption">
+      <span id="application-label"><span lang="en">Multimodal AGI (Concepts)</span><span lang="zh-Hans">多模态 AGI (概念展示)</span></span>
+      {% assign applications = '操控角色通关,搭建游戏关卡,剪辑视频,为烟花画面配音效,听音乐扒谱,Robot-Use Agent' | split: ',' %}
+      {% assign applications_en = 'Beat a game level,Build a game level,Edit video,Add sound effects to fireworks,Transcribe music by ear,Robot-Use Agent'
+        | split: ','
+      %}
+      {% for application in applications %}
+        <span
+          class="scene-title"
+          {% unless forloop.first %}
+            hidden
+          {% endunless %}
+        >
+          <span lang="en">{{ applications_en[forloop.index0] }}</span><span lang="zh-Hans">{{ application }}</span>
+        </span>
+      {% endfor %}
+    </div>
+    <div class="scene-controls" hidden>
+      {% for application in applications %}
+        <button type="button" class="scene-dot">
+          <span class="sr-only" lang="en">{{ applications_en[forloop.index0] }}</span>
+          <span class="sr-only" lang="zh-Hans">{{ application }}</span>
+        </button>
+      {% endfor %}
+      <button type="button" class="scene-toggle">
+        <span class="scene-pause">
+          <span class="sr-only" lang="en">Pause slideshow</span><span class="sr-only" lang="zh-Hans">暂停轮播</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M3 2H6.5V14H3ZM9.5 2H13V14H9.5Z"/>
+          </svg>
+        </span>
+        <span class="scene-play" hidden>
+          <span class="sr-only" lang="en">Play slideshow</span><span class="sr-only" lang="zh-Hans">播放轮播</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2 14 8 4 14Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</figure>

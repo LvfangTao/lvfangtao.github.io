@@ -51,6 +51,6 @@ scholar_userid: ZqPV9OEAAAAJ # your Google Scholar ID
 # youtube_id: # your youtube channel id (youtube.com/@<youtube_id>)
 # zotero_username: # your zotero username
 custom_social: # can be any name here other than the ones already defined above
-  logo: https://openreview.net/favicon.ico # can be png, svg, jpg
+  logo: /assets/img/openreview.svg
   title: OpenReview
   url: https://openreview.net/profile?id=%7ELvfang_Tao1
