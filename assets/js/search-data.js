@@ -365,19 +365,29 @@ ninja.data = [{
             },},{id: "news-presenting-team-teg-automl-s-2nd-place-solution-as-project-lead-in-neurips-2022-competition-workshop-automl-decathlon-diverse-tasks-modern-methods-and-efficiency-at-scale-workshop-link",
           title: 'Presenting Team TEG-AutoML’s 2nd-place solution as Project Lead in NeurIPS 2022 competition workshop...',
           description: "",
-          section: "News",},{id: "news-adanic-towards-practical-neural-image-compression-via-dynamic-transform-routing-accepted-to-iccv-2023-first-author-paper-link",
+          section: "News",handler: () => {
+              window.location.href = "/news/2022-12-08-automl-decathlon/";
+            },},{id: "news-adanic-towards-practical-neural-image-compression-via-dynamic-transform-routing-accepted-to-iccv-2023-first-author-paper-link",
           title: '“AdaNIC: Towards Practical Neural Image Compression via Dynamic Transform Routing” accepted to ICCV...',
           description: "",
-          section: "News",},{id: "news-presenting-tinytron-s-double-1st-place-solutions-model-compression-amp-amp-pretrain-tracks-as-project-lead-in-neurips-2024-competition-workshop-edge-device-large-language-model-competition-workshop-link",
-          title: 'Presenting Tinytron’s double-1st-place solutions (model compression &amp;amp;amp; pretrain tracks) as Project Lead in...',
+          section: "News",handler: () => {
+              window.location.href = "/news/2023-07-21-adanic-iccv/";
+            },},{id: "news-neurips-2024-our-team-tinytron-took-first-place-in-both-the-model-compression-and-pretraining-tracks-of-the-edge-device-large-language-model-competition-winning-us-20-000-in-total-as-project-lead-i-presented-both-solutions-at-the-workshop",
+          title: 'NeurIPS 2024 · Our team, Tinytron, took first place in both the model...',
           description: "",
-          section: "News",},{id: "news-adaptvision-efficient-vision-language-models-via-adaptive-visual-acquisition-accepted-to-cvpr-2026-highlight-paper-link-project-page",
+          section: "News",handler: () => {
+              window.location.href = "/news/2024-12-15-edge-llm-workshop/";
+            },},{id: "news-adaptvision-efficient-vision-language-models-via-adaptive-visual-acquisition-accepted-to-cvpr-2026-highlight-paper-link-project-page",
           title: '“AdaptVision: Efficient Vision-Language Models via Adaptive Visual Acquisition” accepted to CVPR 2026 (Highlight)....',
           description: "",
-          section: "News",},{id: "news-beyond-uniform-token-level-trust-region-in-llm-reinforcement-learning-released-on-arxiv-our-proposed-cppo-achieves-54-79-avg-16-on-aime24-25-26-with-qwen3-30b-a3b-base-significantly-outperforming-grpo-like-baselines-paper-link-project-page",
-          title: '“Beyond Uniform Token-Level Trust Region in LLM Reinforcement Learning” released on arXiv. Our...',
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-02-20-adaptvision-cvpr/";
+            },},{id: "news-cppo-and-visualrefinebench-accepted-at-iclr-2027",
+          title: 'CPPO and VisualRefineBench accepted at ICLR 2027',
           description: "",
-          section: "News",},{id: "projects-project-1",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-12-16-iclr/";
+            },},{id: "projects-project-1",
           title: 'project 1',
           description: "with background image",
           section: "Projects",handler: () => {
