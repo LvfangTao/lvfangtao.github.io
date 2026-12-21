@@ -1,153 +1,61 @@
 ---
+layout: default
 ---
-<!doctype html>
-<html lang="{{ site.lang }}">
-  <head>
-    {% include head.liquid %}
-    <link rel="preload" href="{{ '/assets/fonts/caveat-name.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url | bust_file_cache }}">
-    <noscript>
-      <style>
-        .bio [lang] {
-          display: block !important;
-        }
-      </style>
-    </noscript>
-    <script type="module" src="{{ '/assets/js/home.js' | relative_url | bust_file_cache }}"></script>
-  </head>
-  <body id="about">
-    <main class="wrap">
-      <article class="intro">
-        <header class="masthead">
-          <h1>
-            <span class="latin" lang="en">
-              {{- site.first_name }}
-              {{ site.last_name -}}
-            </span>
-            <span class="han" lang="zh-Hans">{{ site.chinese_name }}</span>
-          </h1>
-          <nav id="navbar" aria-label="Main">
-            <div class="sections">
-              <a href="#research"><span lang="en">Research</span><span lang="zh-Hans">研究</span></a>
-              {% if page.announcements.enabled %}
-                <a href="#news"><span lang="en">News</span><span lang="zh-Hans">动态</span></a>
-              {% endif %}
-              {% if page.selected_papers %}
-                <a href="#publications"><span lang="en">Publications</span><span lang="zh-Hans">论文</span></a>
-              {% endif %}
-            </div>
-            <div class="tools">
-              <button type="button" id="language" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 5H14M8 2V5M12 5Q10 13 3 17M5 9Q7 13 11 15M12 21 17 9 22 21M14 17H20"/>
-                </svg>
-                <span class="tool-label"><span lang="en">切换到中文</span><span lang="zh-Hans">Switch to English</span></span>
-              </button>
-              {% if site.search_enabled %}
-                <button type="button" id="search-toggle" onclick="openSearchModal()" aria-keyshortcuts="Meta+k Control+k">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="10" cy="10" r="7.25"/>
-                    <path d="M15.3 15.3 21 21"/>
-                  </svg>
-                  <span class="tool-label"
-                    ><span lang="en">Search</span><span lang="zh-Hans">搜索</span><span aria-hidden="true"> · ⌘K / Ctrl K</span></span
-                  >
-                </button>
-              {% endif %}
-              {% if site.enable_darkmode %}
-                <button type="button" id="light-toggle">
-                  <span id="light-toggle-light">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="4.4"/>
-                      <path d="M12 1.5V4M12 20V22.5M1.5 12H4M20 12H22.5M4.6 4.6 6.3 6.3M17.7 17.7 19.4 19.4M4.6 19.4 6.3 17.7M17.7 6.3 19.4 4.6"/>
-                    </svg>
-                    <span class="tool-label"><span lang="en">Switch to dark mode</span><span lang="zh-Hans">切换到深色模式</span></span>
-                  </span>
-                  <span id="light-toggle-dark">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M20.8 14.3A9.3 9.3 0 0 1 9.7 3.2 9.1 9.1 0 1 0 20.8 14.3Z"/>
-                    </svg>
-                    <span class="tool-label"><span lang="en">Use system theme</span><span lang="zh-Hans">跟随系统主题</span></span>
-                  </span>
-                  <span id="light-toggle-system">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9"/>
-                      <path d="M12 3V21A9 9 0 0 0 12 3Z" fill="currentColor" stroke="none"/>
-                    </svg>
-                    <span class="tool-label"><span lang="en">Switch to light mode</span><span lang="zh-Hans">切换到浅色模式</span></span>
-                  </span>
-                </button>
-              {% endif %}
-            </div>
-          </nav>
-        </header>
-        <div class="position">
-          <span lang="en">RL Researcher</span>
-          <span lang="zh-Hans">强化学习研究员</span>
-          <span class="separator" aria-hidden="true">·</span>
-          <a lang="en" href="https://hy.tencent.ai/">Tencent Hy</a>
-          <a lang="zh-Hans" href="https://hy.tencent.com/">腾讯混元</a>
-        </div>
-        <div class="portrait">
-          {% assign portrait_path = page.profile.image | prepend: 'assets/img/' %}
-          {% include figure.liquid loading="eager" path=portrait_path sizes="(max-width: 760px) 125px, 280px" alt=site.title cache_bust=true %}
-        </div>
-        <div class="bio">{{ content }}</div>
-        {% if page.social %}
-          {% assign socials = site.data.socials %}
-          <div class="contacts">
-            <a href="mailto:{{ socials.email | encode_email }}"
-              ><i class="ti ti-mail" aria-hidden="true"></i><span lang="en">Email</span><span lang="zh-Hans">邮箱</span></a
-            >
-            <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
-              ><i class="ti ti-school" aria-hidden="true"></i>Google Scholar</a
-            >
-            <a href="{{ socials.custom_social.url }}">
-              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="{{ socials.custom_social.logo | relative_url }}#openreview"></use>
-              </svg>
-              {{ socials.custom_social.title }}
-            </a>
-            <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
-          </div>
-        {% endif %}
-        {% include profile-art.liquid %}
-      </article>
+<article class="intro">
+  {% include header.liquid home=true %}
+  <div class="position">
+    <span lang="en">RL Researcher</span>
+    <span lang="zh-Hans">强化学习研究员</span>
+    <span class="separator" aria-hidden="true">·</span>
+    <a lang="en" href="https://hy.tencent.ai/">Tencent Hy</a>
+    <a lang="zh-Hans" href="https://hy.tencent.com/">腾讯混元</a>
+  </div>
+  <div class="portrait">
+    {% assign portrait_path = page.profile.image | prepend: 'assets/img/' %}
+    {% include figure.liquid loading="eager" path=portrait_path sizes="(max-width: 760px) 125px, 280px" alt=site.title cache_bust=true %}
+  </div>
+  <div class="bio">{{ content }}</div>
+  {% if page.social %}
+    {% assign socials = site.data.socials %}
+    <div class="contacts">
+      <a href="mailto:{{ socials.email | encode_email }}"
+        ><i class="ti ti-mail" aria-hidden="true"></i><span lang="en">Email</span><span lang="zh-Hans">邮箱</span></a
+      >
+      <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
+        ><i class="ti ti-school" aria-hidden="true"></i>Google Scholar</a
+      >
+      <a href="{{ socials.custom_social.url }}">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="{{ socials.custom_social.logo | relative_url }}#openreview"></use>
+        </svg>
+        {{ socials.custom_social.title }}
+      </a>
+      <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
+    </div>
+  {% endif %}
+  {% include profile-art.liquid %}
+</article>
 
-      {% if page.announcements.enabled %}
-        <section id="news">
-          <div class="section-heading">
-            <h2><span lang="en">News</span><span lang="zh-Hans">最新动态</span></h2>
-            <a href="{{ '/news/' | relative_url }}"
-              ><span lang="en">All news</span><span lang="zh-Hans">全部动态</span> <i class="ti ti-arrow-right" aria-hidden="true"></i
-            ></a>
-          </div>
-          {% include highlights.liquid %}
-        </section>
-      {% endif %}
+{% if page.announcements.enabled %}
+  <section id="news">
+    <div class="section-heading">
+      <h2><span lang="en">News</span><span lang="zh-Hans">最新动态</span></h2>
+      <a href="{{ '/news/' | relative_url }}"
+        ><span lang="en">All news</span><span lang="zh-Hans">全部动态</span> <i class="ti ti-arrow-right" aria-hidden="true"></i
+      ></a>
+    </div>
+    {% include highlights.liquid limit=page.announcements.limit %}
+  </section>
+{% endif %}
 
-      {% if page.selected_papers %}
-        <section id="publications">
-          <div class="section-heading">
-            <h2><span lang="en">Selected Publications</span><span lang="zh-Hans">代表论文</span></h2>
-            <a href="{{ '/publications/' | relative_url }}"
-              ><span lang="en">All publications</span><span lang="zh-Hans">全部论文</span> <i class="ti ti-arrow-right" aria-hidden="true"></i
-            ></a>
-          </div>
-          {% include selected_papers.liquid %}
-        </section>
-      {% endif %}
-    </main>
-
-    <footer class="wrap">
-      © {{ site.time | date: '%Y' }}
-      {{ site.first_name }}
-      {{ site.last_name }}
-      <a href="#about"><span lang="en">Back to top</span><span lang="zh-Hans">返回顶部</span></a>
-      {% if site.data.socials.rss_icon %}
-        <a href="{{ '/feed.xml' | relative_url }}"><i class="ti ti-rss" aria-hidden="true"></i> RSS</a>
-      {% endif %}
-    </footer>
-    {% include scripts.liquid skip_progress=true %}
-  </body>
-</html>
+{% if page.selected_papers %}
+  <section id="publications">
+    <div class="section-heading">
+      <h2><span lang="en">Selected Publications</span><span lang="zh-Hans">代表论文</span></h2>
+      <a href="{{ '/publications/' | relative_url }}"
+        ><span lang="en">All publications</span><span lang="zh-Hans">全部论文</span> <i class="ti ti-arrow-right" aria-hidden="true"></i
+      ></a>
+    </div>
+    {% include selected_papers.liquid %}
+  </section>
+{% endif %}

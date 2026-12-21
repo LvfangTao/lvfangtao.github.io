@@ -82,7 +82,7 @@ ninja.data = [
     {%- if collection.label != 'posts' -%}
       {%- for item in collection.docs -%}
         {
-          {%- if item.inline and item.papers == blank -%}
+          {%- if item.inline and collection.label != 'news' -%}
             {%- assign title = item.content | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
           {%- else -%}
             {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
@@ -288,12 +288,13 @@ ninja.data = [
           {%- capture social_url %}"https://www.zotero.org/{{ social[1] }}"{% endcapture -%}
         {%- else -%}
           {%- assign social_id = "social-" | append: social[0] -%}
-          {%- assign social_title = social[0] | capitalize -%}
+          {%- assign fallback_title = social[0] | capitalize -%}
+          {%- assign social_title = social[1].title | default: fallback_title -%}
           {%- capture social_url %}"{{ social[1].url }}"{% endcapture -%}
       {%- endcase -%}
       {
         id: '{{ social_id }}',
-        title: '{{ social_title }}',
+        title: {{ social_title | jsonify }},
         section: 'Socials',
         handler: () => {
           window.open({{ social_url }}, "_blank");

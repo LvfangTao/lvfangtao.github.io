@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="{{ site.lang }}">
   <head>
     {% include head.liquid %}
 
@@ -14,50 +14,50 @@
     {% endif %}
   </head>
 
-  <d-front-matter>
-    <script async type="text/json">
-      {
-            "title": "{{ page.title }}",
-            "description": "{{ page.description }}",
-            "published": "{{ page.date | date: '%B %d, %Y' }}",
-            "authors": [
-              {% for author in page.authors %}
-              {
-                "author": "{{ author.name }}",
-                "authorURL": "{{ author.url }}",
-                "affiliations": [
+  <body id="top" class="inner-page">
+    <d-front-matter>
+      <script async type="text/json">
+        {
+              "title": "{{ page.title }}",
+              "description": "{{ page.description }}",
+              "published": "{{ page.date | date: '%B %d, %Y' }}",
+              "authors": [
+                {% for author in page.authors %}
+                {
+                  "author": "{{ author.name }}",
+                  "authorURL": "{{ author.url }}",
+                  "affiliations": [
+                    {
+                      "name": "{{ author.affiliations.name }}",
+                      "url": "{{ author.affiliations.url }}"
+                    }
+                  ]
+                }{% if forloop.last == false %},{% endif %}
+                {% endfor %}
+              ],
+              "katex": {
+                "delimiters": [
                   {
-                    "name": "{{ author.affiliations.name }}",
-                    "url": "{{ author.affiliations.url }}"
+                    "left": "$",
+                    "right": "$",
+                    "display": false
+                  },
+                  {
+                    "left": "$$",
+                    "right": "$$",
+                    "display": true
                   }
                 ]
-              }{% if forloop.last == false %},{% endif %}
-              {% endfor %}
-            ],
-            "katex": {
-              "delimiters": [
-                {
-                  "left": "$",
-                  "right": "$",
-                  "display": false
-                },
-                {
-                  "left": "$$",
-                  "right": "$$",
-                  "display": true
-                }
-              ]
+              }
             }
-          }
-    </script>
-  </d-front-matter>
+      </script>
+    </d-front-matter>
 
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="post distill">
+    <main class="post distill">
       <d-title>
         <h1>{{ page.title }}</h1>
         <p>{{ page.description }}</p>
@@ -111,7 +111,7 @@
           {% include giscus.liquid %}
         {% endif %}
       </d-article>
-    </div>
+    </main>
 
     <!-- Footer -->
     {% include footer.liquid %}

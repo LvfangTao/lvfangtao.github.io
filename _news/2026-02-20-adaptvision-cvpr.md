@@ -1,6 +1,7 @@
 ---
-layout: post
+layout: news
 title: AdaptVision accepted to CVPR 2026
+title_zh: AdaptVision 入选 CVPR 2026 Highlight
 date: 2026-02-20 00:00:00 +0000
 inline: true
 related_posts: false

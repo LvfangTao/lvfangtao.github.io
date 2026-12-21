@@ -119,6 +119,7 @@
         , and
         <span
           class="more-authors"
+          data-authors="{{ more_authors_show | strip_html | escape }}"
           title="click to view {{ more_authors_hide }}"
           onclick="
               var element = $(this);

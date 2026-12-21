@@ -1,10 +1,3 @@
-const language = document.querySelector("#language");
-const root = document.documentElement;
-language.hidden = false;
-language.addEventListener("click", () => {
-  root.lang = root.lang === "en" ? "zh-Hans" : "en";
-});
-
 // All parts of a scene share one timeline, including the advance to the next scene.
 const at = (x, y) => `translate(${x}px, ${y}px)`;
 

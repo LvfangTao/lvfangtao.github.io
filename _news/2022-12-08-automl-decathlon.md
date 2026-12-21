@@ -1,6 +1,7 @@
 ---
-layout: post
+layout: news
 title: 2nd place — NeurIPS 2022 AutoML Decathlon Workshop, Project Lead
+title_zh: TEG-AutoML 获 NeurIPS 2022 AutoML Decathlon 亚军
 date: 2022-12-08 00:00:00 +0000
 inline: true
 related_posts: false

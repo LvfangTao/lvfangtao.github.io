@@ -1,17 +1,11 @@
-let searchTheme = determineComputedTheme();
 const ninjaKeys = document.querySelector("ninja-keys");
+ninjaKeys.classList.toggle("dark", determineComputedTheme() === "dark");
 
-if (searchTheme === "dark") {
-  ninjaKeys.classList.add("dark");
-} else {
-  ninjaKeys.classList.remove("dark");
+function updateSearchLanguage() {
+  ninjaKeys.setAttribute("placeholder", document.documentElement.lang === "zh-Hans" ? "搜索本站" : "Type to start searching");
 }
 
-const openSearchModal = () => {
-  // collapse navbarNav if expanded on mobile
-  const $navbarNav = $("#navbarNav");
-  if ($navbarNav.hasClass("show")) {
-    $navbarNav.collapse("hide");
-  }
-  ninjaKeys.open();
-};
+updateSearchLanguage();
+new MutationObserver(updateSearchLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+const openSearchModal = () => ninjaKeys.open();

@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="news-detail">
+  <div class="dateline">
+    <a href="{{ '/news/' | relative_url }}">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i>
+      <span lang="en">All news</span><span lang="zh-Hans">全部动态</span>
+    </a>
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">
+      <span lang="en">{{ page.date | date: '%B %-d, %Y' }}</span>
+      <span lang="zh-Hans">{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}</span>
+    </time>
+  </div>
+  <h1 class="page-heading">
+    <span lang="en">{{ page.title }}</span><span lang="zh-Hans">{{ page.title_zh | default: page.title }}</span>
+  </h1>
+  <div class="story">
+    {% if page.highlight %}
+      {% include news.liquid item=page %}
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </div>
+</article>

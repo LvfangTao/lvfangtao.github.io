@@ -1,6 +1,7 @@
 ---
-layout: post
+layout: news
 title: Double 1st place — NeurIPS 2024 EdgeLLM Competition Workshop, Project Lead
+title_zh: Tinytron 获 NeurIPS 2024 端侧大语言模型竞赛双冠
 date: 2024-12-15 00:00:00 +0000
 inline: true
 related_posts: false

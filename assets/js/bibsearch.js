@@ -1,70 +1,84 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  // actual bibsearch logic
-  const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+const field = document.getElementById("bibsearch");
+const filter = field.closest(".publication-filter");
+const clearButton = filter.querySelector("button");
+const status = document.getElementById("publication-results");
 
-    // highlight-search-term
-    if (CSS.highlights) {
-      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" });
-      if (nonMatchingElements == null) {
-        return;
-      }
-      nonMatchingElements.forEach((element) => {
-        element.classList.add("unloaded");
+// Keep search results independent of whether a long author list has been expanded.
+const years = Array.from(document.querySelectorAll("#publication-list > ol.bibliography"), (list) => {
+  const heading = list.previousElementSibling;
+  const year = heading.textContent.trim();
+  const papers = Array.from(list.children, (item) => {
+    const more = item.querySelector(".more-authors");
+    if (more) {
+      more.tabIndex = 0;
+      more.setAttribute("role", "button");
+      more.setAttribute("aria-expanded", "false");
+      more.addEventListener("click", () => {
+        more.setAttribute("aria-expanded", String(more.getAttribute("aria-expanded") !== "true"));
       });
-    } else {
-      // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
-        const text = element.innerText.toLowerCase();
-        if (text.indexOf(searchTerm) == -1) {
-          element.classList.add("unloaded");
+      more.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          more.click();
         }
       });
     }
-
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
-      let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
-      let hideFirstGroupingElement = true;
-      // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
-      while (iterator && iterator.tagName !== "H2") {
-        if (iterator.tagName === "OL") {
-          const ol = iterator;
-          const unloadedSiblings = ol.querySelectorAll(":scope > li.unloaded");
-          const totalSiblings = ol.querySelectorAll(":scope > li");
-
-          if (unloadedSiblings.length === totalSiblings.length) {
-            ol.previousElementSibling.classList.add("unloaded"); // Add the '.unloaded' class to the previous grouping element (e.g. year)
-            ol.classList.add("unloaded"); // Add the '.unloaded' class to the OL itself
-          } else {
-            hideFirstGroupingElement = false; // there is at least some visible entry, don't hide the first grouping element
-          }
-        }
-        iterator = iterator.nextElementSibling;
-      }
-      // Add unloaded class to first grouping element (e.g. year) if no item left in this group
-      if (hideFirstGroupingElement) {
-        element.classList.add("unloaded");
-      }
-    });
-  };
-
-  const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
-  };
-
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+    const key = item.querySelector(".row > [id]").id;
+    const text = [key, item.textContent, more?.dataset.authors].join(" ").toLowerCase();
+    return { item, text };
   });
-
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
-
-  updateInputField(); // Update filter when page loads
+  return { heading, list, year, papers };
 });
+
+function applyFilter() {
+  const query = field.value.trim().toLowerCase();
+  const terms = query.split(/\s+/);
+  let count = 0;
+
+  for (const { heading, list, year, papers } of years) {
+    let matches = 0;
+    for (const { item, text } of papers) {
+      item.hidden = !terms.every((term) => (/^\d{4}$/.test(term) ? term === year : text.includes(term)));
+      if (!item.hidden) matches++;
+    }
+    heading.hidden = list.hidden = matches === 0;
+    count += matches;
+  }
+
+  const chinese = document.documentElement.lang === "zh-Hans";
+  field.placeholder = chinese ? "标题、作者或年份" : "Title, author or year";
+  clearButton.hidden = !field.value;
+  status.classList.toggle("sr-only", count > 0);
+  if (count === 0) {
+    status.textContent = chinese ? "没有找到匹配的论文。" : "No matching publications.";
+  } else {
+    status.textContent = chinese ? `共 ${count} 篇论文` : `${count} publication${count === 1 ? "" : "s"}`;
+  }
+  highlightSearchTerm({ search: query, selector: "#publication-list li:not([hidden])" });
+}
+
+function readHash() {
+  let value = location.hash.slice(1);
+  try {
+    value = decodeURIComponent(value);
+  } catch {
+    // Keep a literal percent sign in a manually entered query.
+  }
+  // Preserve real anchors such as the footer's #top and individual citation keys.
+  if (!document.getElementById(value)) field.value = value;
+  applyFilter();
+}
+
+field.addEventListener("input", applyFilter);
+clearButton.addEventListener("click", () => {
+  field.value = "";
+  applyFilter();
+  field.focus();
+});
+
+new MutationObserver(applyFilter).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+window.addEventListener("hashchange", readHash);
+readHash();
+filter.hidden = false;

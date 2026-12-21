@@ -1,4 +1,19 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter">
+  <div class="publication-filter" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.25"/>
+      <path d="M15.3 15.3 21 21"/>
+    </svg>
+    <label for="bibsearch" class="sr-only">
+      <span lang="en">Filter publications by title, author or year</span><span lang="zh-Hans">按标题、作者或年份筛选论文</span>
+    </label>
+    <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" aria-controls="publication-list">
+    <button type="button" hidden>
+      <span class="sr-only" lang="en">Clear filter</span><span class="sr-only" lang="zh-Hans">清除筛选</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
+  </div>
 {% endif %}

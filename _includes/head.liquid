@@ -187,3 +187,23 @@
 {% if page.tikzjax %}
   <link defer rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
 {% endif %}
+
+<link rel="preload" href="{{ '/assets/fonts/caveat-name.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url | bust_file_cache }}">
+<script src="{{ '/assets/js/language.js' | relative_url | bust_file_cache }}"></script>
+<noscript>
+  <style>
+    #navbar .tools {
+      display: none;
+    }
+    .bio [lang] {
+      display: block !important;
+    }
+  </style>
+</noscript>
+{% if page.url == '/' %}
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url | bust_file_cache }}">
+  <script type="module" src="{{ '/assets/js/home.js' | relative_url | bust_file_cache }}"></script>
+{% elsif page.url == '/publications/' %}
+  <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url | bust_file_cache }}">
+{% endif %}

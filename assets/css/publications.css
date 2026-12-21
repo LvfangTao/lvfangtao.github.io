@@ -1,0 +1,123 @@
+.publication-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.publication-filter:not([hidden]) {
+  display: flex;
+  align-items: center;
+  width: min(100%, 310px);
+  padding-left: 12px;
+  color: var(--quiet);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.publication-filter:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.publication-filter svg {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.publication-filter input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: transparent;
+  padding: 8px 10px;
+  border: none;
+  outline: none;
+  appearance: none;
+}
+.publication-filter input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+.publication-filter input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.publication-filter button {
+  padding: 10px;
+  color: inherit;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.publication-filter button:hover {
+  color: var(--blue);
+}
+::highlight(search) {
+  background-color: var(--tint);
+  color: var(--ink);
+}
+#publication-results:not(.sr-only) {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+  color: var(--quiet);
+}
+#publication-list {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+}
+#publication-list h2.bibliography,
+#publication-list ol.bibliography {
+  margin: 0;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+#publication-list h2.bibliography {
+  color: var(--quiet);
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: left;
+}
+#publication-list li:nth-child(1 of :not([hidden])) {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+#publication-list .more-authors:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 1020px) {
+  #publication-list {
+    grid-template-columns: 136px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .publication-heading {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
+  .publication-filter:not([hidden]) {
+    width: 100%;
+  }
+  .publication-filter input {
+    font-size: 16px;
+  }
+  #publication-list {
+    display: block;
+  }
+  #publication-list h2.bibliography {
+    font-size: 22px;
+    padding: 20px 0 12px;
+  }
+  #publication-list ol.bibliography {
+    padding: 0 0 22px;
+    border: none;
+  }
+}
