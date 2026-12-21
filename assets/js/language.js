@@ -1,0 +1,1 @@
+(()=>{function e(){try{const e=localStorage.getItem(n);"en"!==e&&"zh-Hans"!==e||(t.lang=e)}catch{}}const t=document.documentElement,n="site-language";e(),window.addEventListener("pageshow",(t=>{t.persisted&&e()})),document.addEventListener("click",(e=>{if(e.target.closest("#language")){t.lang="en"===t.lang?"zh-Hans":"en";try{localStorage.setItem(n,t.lang)}catch{}}}))})();
