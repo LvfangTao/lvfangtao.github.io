@@ -2,8 +2,8 @@
 layout: about
 title: about
 permalink: /
-description: "Lvfang Tao (陶履方) is an RL Researcher at Tencent Hunyuan. His research focuses on scalable reinforcement learning algorithms and systems for training agent foundation models and multimodal generative models."
-keywords: Lvfang Tao, 陶履方, Tencent Hunyuan, reinforcement learning, agent foundation models, multimodal generation, 3D generation, visual generation
+description: "Lvfang Tao (陶履方) is an RL Researcher at Tencent Hy. His research focuses on scalable reinforcement learning algorithms and systems for training agent foundation models and multimodal generative models."
+keywords: Lvfang Tao, 陶履方, Tencent Hy, reinforcement learning, agent foundation models, multimodal generation, 3D generation, visual generation
 profile:
   image: harbour_city.jpg
 

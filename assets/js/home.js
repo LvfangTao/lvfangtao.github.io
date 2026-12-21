@@ -224,9 +224,8 @@ if (demo && demo.animate) {
   const slides = demo.querySelectorAll("[data-scene]");
   const titles = demo.querySelectorAll(".scene-title");
   const dots = demo.querySelectorAll(".scene-dot");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = reducedMotion.matches;
-  let visible = !("IntersectionObserver" in window);
+  let paused = false;
+  let visible = true;
   let animations = [];
 
   function syncPlayback() {
@@ -263,12 +262,6 @@ if (demo && demo.animate) {
   demo.querySelector(".scene-toggle").addEventListener("click", () => {
     paused = !paused;
     syncPlayback();
-  });
-  reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) {
-      paused = true;
-      syncPlayback();
-    }
   });
   document.addEventListener("visibilitychange", syncPlayback);
   if ("IntersectionObserver" in window) {
